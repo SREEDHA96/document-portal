@@ -8,7 +8,7 @@
   "containerDefinitions": [
     {
       "name": "document-portal-container",
-      "image": "685057748560.dkr.ecr.us-east-1.amazonaws.com/documentportal:latest",
+      "image": "229345205372.dkr.ecr.us-east-1.amazonaws.com/documentportalliveclass",
       "cpu": 1024,
       "essential": true,
       "portMappings": [
@@ -29,7 +29,7 @@
       "secrets": [
         {
           "name": "GROQ_API_KEY",
-          "valueFrom": "arn:aws:secretsmanager:us-east-1:685057748560:secret:GROQ_API_KEY"
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:229345205372:secret:groq_api_key-m3vyHb"
         },
         {
           "name": "HF_TOKEN",
@@ -37,7 +37,7 @@
         },
         {
           "name": "GOOGLE_API_KEY",
-          "valueFrom": "arn:aws:secretsmanager:us-east-1:685057748560:secret:GOOGLE_API_KEY"
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:229345205372:secret:google_api_key-tnPD3s"
         },
         {
           "name": "LANGCHAIN_API_KEY",
