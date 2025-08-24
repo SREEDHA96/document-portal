@@ -8,38 +8,31 @@
   "containerDefinitions": [
     {
       "name": "document-portal-container",
-      "image": "229345205372.dkr.ecr.us-east-1.amazonaws.com/documentportalliveclass",
+      "image": "229345205372.dkr.ecr.us-east-1.amazonaws.com/documentportalliveclass:__TAG__",
       "cpu": 1024,
       "essential": true,
       "portMappings": [
-        {
-          "containerPort": 8080,
-          "hostPort": 8080,
-          "protocol": "tcp",
-          "name": "document-portal-container-8080-tcp",
-          "appProtocol": "http"
-        }
+        { "containerPort": 8080, "protocol": "tcp", "name": "document-portal-container-8080-tcp", "appProtocol": "http" }
       ],
       "environment": [
-        {
-          "name": "ENV",
-          "value": "production"
-        }
+        { "name": "ENV", "value": "production" }
       ],
       "secrets": [
         {
-          "name": "API_KEYS",
-          "valueFrom": "arn:aws:secretsmanager:us-east-1:229345205372:secret:API_KEYS-2V4mUP"
+          "name": "GOOGLE_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:229345205372:secret:API_KEYS-2V4mUP:GOOGLE_API_KEY::"
+        },
+        {
+          "name": "GROQ_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:229345205372:secret:API_KEYS-2V4mUP:GROQ_API_KEY::"
         }
-        
       ],
       "logConfiguration": {
         "logDriver": "awslogs",
         "options": {
           "awslogs-group": "/ecs/documentportaltd",
           "awslogs-region": "us-east-1",
-          "awslogs-stream-prefix": "ecs",
-          "awslogs-create-group": "true"
+          "awslogs-stream-prefix": "ecs"
         }
       }
     }
